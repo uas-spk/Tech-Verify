@@ -107,7 +107,7 @@
       <h2>On this page</h2>
       <ol>
         <li><a href="#choosing-the-testing-lab">Choosing the lab: the decision that sets your launch date</a> <span class="rt">· 3 min read</span></li>
-<li><a href="#why-products-fail-certification-testing">Seven reasons products fail certification testing, and how to avoid every one</a> <span class="rt">· 3 min read</span></li>
+<li><a href="#why-products-fail-certification-testing">Anatomy of a failed test report: what the numbers say, and why products fail</a> <span class="rt">· 3 min read</span></li>
 <li><a href="#three-markets-three-rulebooks">Three markets, three rulebooks: why one certificate never carries your product across the Atlantic</a> <span class="rt">· 3 min read</span></li>
 <li><a href="#csa-fcc-ul-market-access">Your product is ready. Your market isn't letting it in. Here's why.</a> <span class="rt">· 3 min read</span></li>
 <li><a href="#busbar-conductivity">45% was the requirement. We delivered 61.63%</a> <span class="rt">· 4 min read</span></li>
@@ -224,30 +224,45 @@
 </article>
 
 <article id="why-products-fail-certification-testing">
-<h2>Seven reasons products fail certification testing, and how to avoid every one</h2>
+<h2>Anatomy of a failed test report: what the numbers say, and why products fail</h2>
 <p class="meta">4 December 2026 · Umer Siddiqui</p>
-<p>A failed test report is not just bad news. It is a redesign, a retest and a launch date that moves.</p>
-<p class="pull">Most failures come from the same few causes, and nearly all of them can be caught before the product goes to a lab.</p>
-<p>The seven causes:</p>
+<p>A test report does not fail on opinion. It fails on a number that sits above a limit. Knowing how to read that number is the fastest way to understand why a product failed, and what to fix.</p>
+<p class="pull">Illustrative example. The readings below are invented to show how a report reads. The limits are the real FCC limits.</p>
+<p><b>The product:</b> a 65 W USB-C wall charger, plugged into the mains, to be sold in the United States.<br/><b>The standard:</b> FCC 47 CFR Part 15, Subpart B, Class B digital device (the class for equipment used in homes).</p>
+<p><b>Test 1: conducted emissions on the AC power line, 150 kHz to 30 MHz</b></p>
 <ul>
-<li><b>Electrical noise.</b> A noisy power supply, poor grounding or badly routed cables can push radio emissions over the limit. This is the classic reason products fail EMC and FCC testing.</li>
-<li><b>Heat.</b> Components run hotter inside an enclosure than on the bench. If temperatures rise beyond what the standard allows, the product fails.</li>
-<li><b>Spacing.</b> Safety standards set minimum distances between live parts, and between live parts and anything a person can touch. A layout that looks fine can still be too tight.</li>
-<li><b>Uncertified components.</b> A power supply, switch or cable without the right approval can force the lab to test it again from scratch.</li>
-<li><b>Wrong or missing markings.</b> Rating labels, warnings and the certification mark itself must be exactly as the standard requires.</li>
-<li><b>Incomplete documents.</b> Missing manuals, wiring diagrams or component lists can stop a project before a single test starts.</li>
-<li><b>A different product from the one tested.</b> If the production unit differs from the sample, the certificate may not apply to it.</li>
+<li><b>Limit:</b> 66 dB&micro;V falling to 56 dB&micro;V (quasi-peak) between 0.15 and 0.5 MHz, then 56 dB&micro;V from 0.5 to 5 MHz and 60 dB&micro;V from 5 to 30 MHz. The average limits are 56 falling to 46, then 46, then 50 dB&micro;V.</li>
+<li><b>Example reading:</b> 59.4 dB&micro;V quasi-peak at 0.48 MHz.</li>
+<li><b>Limit at that frequency:</b> about 56.3 dB&micro;V.</li>
+<li><b>Margin:</b> &minus;3.1 dB. <b>FAIL.</b></li>
 </ul>
-<p>How to avoid all seven:</p>
+<p><b>Test 2: radiated emissions at 3 metres, 30 MHz to 1 GHz</b></p>
 <ul>
-<li>Pre-test early. A pre-compliance scan costs a fraction of a failed formal test.</li>
-<li>Pick components that are already certified for your target markets.</li>
-<li>Review the standard's marking and documentation rules at design stage.</li>
-<li>Freeze the design before formal testing, and control every change afterwards.</li>
-<li>Check the first production unit against the tested sample.</li>
+<li><b>Limit:</b> 40.0 dB&micro;V/m from 30 to 88 MHz, 43.5 from 88 to 216 MHz, 46.0 from 216 to 960 MHz and 54.0 above 960 MHz.</li>
+<li><b>Example reading:</b> 46.8 dB&micro;V/m at 132 MHz.</li>
+<li><b>Limit at that frequency:</b> 43.5 dB&micro;V/m.</li>
+<li><b>Margin:</b> &minus;3.3 dB. <b>FAIL.</b></li>
 </ul>
-<p>Tell us what you make and where you plan to sell it. We will tell you which tests apply and what to check first. <a href="quote.html">Get an instant quote</a>.</p>
-<div class="takeaway"><b>Takeaway:</b> every failed test adds weeks and a repeat fee. Finding the problem on your own bench is always cheaper than finding it in the lab's report.</div>
+<p><b>Why this kind of product fails.</b> A charger switches the mains at tens or hundreds of kilohertz. The harmonics of that switching can travel back onto the power line, which is the conducted failure. They can also leave through the output cable, which then acts as an antenna, which is the radiated failure. Both usually trace back to the same causes: a mains filter that is too small, ringing on the switching node, or noise coupling through the output cable.</p>
+<p><b>What fixes it.</b> A better common-mode choke and filter capacitors on the input, a snubber or slower switching edge on the power stage, and a ferrite on the output cable. Then the unit is retested, and the margins are checked again.</p>
+<p>When you open any report, look for five things:</p>
+<ul>
+<li><b>The standard and class</b> the product was tested against.</li>
+<li><b>The limit</b> at each frequency that failed.</li>
+<li><b>The reading,</b> and which detector was used (quasi-peak or average).</li>
+<li><b>The margin.</b> Passing by less than a few dB leaves no room for production variation.</li>
+<li><b>The test set-up:</b> cables, loads and operating mode used during the test.</li>
+</ul>
+<p>Not every failure is a number. These stop products too:</p>
+<ul>
+<li><b>Missing user-manual statement.</b> A Class B device must carry the FCC statement in its manual.</li>
+<li><b>Heat and spacing.</b> Safety standards, tested separately, limit how hot parts get and how close live parts sit to each other.</li>
+<li><b>Uncertified components.</b> A power part without the right approval can force a retest.</li>
+<li><b>Wrong or missing markings and incomplete documents.</b></li>
+<li><b>A production unit that differs from the tested sample.</b> The certificate may not apply to it.</li>
+</ul>
+<p>Tell us what you make and where you plan to sell it. We will tell you which tests apply, which limits you will be held to, and what to check first. <a href="quote.html">Get an instant quote</a>.</p>
+<div class="takeaway"><b>Takeaway:</b> a failed report is a list of frequencies, limits and margins. Find them on your own bench first, with a pre-compliance scan, and a failure costs a day instead of a launch date.</div>
 <div class="joind">
 <b>Join the discussion.</b> Have you encountered this &mdash; a specified figure you had to prove, or a test you would now insist on witnessing? Add it below: other readers learn as much from your experience as from mine.
 </div>
